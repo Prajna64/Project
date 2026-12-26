@@ -59,7 +59,9 @@ def test_create_tables_creates_all_tables(empty_app):
     with empty_app.app_context():
         create_tables()
         rows = get_db().execute("SELECT name FROM sqlite_master WHERE type = 'table'")
-        assert {row["name"] for row in rows} == {"categories", "menu_items"}
+        assert {row["name"] for row in rows} == {
+            "categories", "menu_items", "orders", "order_items",
+        }
 
 
 def test_create_tables_again_keeps_existing_data(app):

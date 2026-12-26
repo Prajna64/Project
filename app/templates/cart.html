@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Your cart - {{ config.RESTAURANT_NAME }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Your cart</h1>
+  <a href="{{ url_for('menu.show_menu') }}">Back to menu</a>
+</header>
+
+<main>
+  <p id="cart-empty" hidden>
+    Your cart is empty. <a href="{{ url_for('menu.show_menu') }}">See the menu</a>
+  </p>
+
+  <div id="cart-content" hidden>
+    <ul class="item-list" id="cart-lines"></ul>
+    <p class="total-row"><span>Total (includes GST)</span> <strong id="cart-total"></strong></p>
+
+    <fieldset class="order-types">
+      <legend>Where will you eat?</legend>
+      {% for value, label in order_types.items() %}
+      <label><input type="radio" name="order-type" value="{{ value }}"> {{ label }}</label>
+      {% endfor %}
+    </fieldset>
+
+    <button type="button" class="main-button" id="confirm-button">Confirm order</button>
+  </div>
+
+  <p class="error-message" id="cart-message" role="alert" hidden></p>
+  <button type="button" class="add-button" id="retry-button" hidden>Try again</button>
+</main>
+
+{# cart_page.js copies this once for each item in the cart #}
+<template id="line-template">
+  <li class="item">
+    <div>
+      <h3 class="line-name"></h3>
+      <p class="line-price"></p>
+      <p class="line-problem"></p>
+      <button type="button" class="remove-button">Remove</button>
+    </div>
+    <div class="item-side">
+      <strong class="line-total"></strong>
+      <div class="stepper">
+        <button type="button" class="minus">−</button>
+        <span class="count"></span>
+        <button type="button" class="plus">+</button>
+      </div>
+    </div>
+  </li>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='cart.js') }}"></script>
+<script src="{{ url_for('static', filename='cart_page.js') }}"></script>
+{% endblock %}
