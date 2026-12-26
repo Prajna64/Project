@@ -40,7 +40,26 @@
     </li>
     {% endfor %}
   </ul>
+  {% if bill %}
+  <p class="bill-row"><span>Items total</span> <span>{{ bill.items_total_paise | rupees }}</span></p>
+  {% if bill.takeaway_charge_paise %}
+  <p class="bill-row"><span>{{ takeaway_label }}</span> <span>{{ bill.takeaway_charge_paise | rupees }}</span></p>
+  {% endif %}
+  {% endif %}
   <p class="total-row"><span>Total (includes GST)</span> <strong>{{ order.total_paise | rupees }}</strong></p>
+
+  {% if bill %}
+  <section class="gst-details">
+    <h2>GST included in the total</h2>
+    <p class="bill-row"><span>Amount before GST</span> <span>{{ bill.before_gst_paise | rupees }}</span></p>
+    <p class="bill-row"><span>CGST {{ bill.half_rate }}</span> <span>{{ bill.cgst_paise | rupees }}</span></p>
+    <p class="bill-row"><span>SGST {{ bill.half_rate }}</span> <span>{{ bill.sgst_paise | rupees }}</span></p>
+    <p class="bill-row"><span>GSTIN</span> <span>{{ bill.gstin }}</span></p>
+    {% if bill.is_sample %}
+    <p class="sample-note">Sample GST details. Not a tax invoice.</p>
+    {% endif %}
+  </section>
+  {% endif %}
 
   {% if is_paid %}
   <p><a href="{{ url_for('menu.show_menu') }}">Start a new order</a></p>

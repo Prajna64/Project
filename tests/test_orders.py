@@ -79,13 +79,13 @@ def test_preview_explains_an_empty_cart(app):  # AC7
 
 # --- create_order ---
 
-@pytest.mark.parametrize("order_type", ["eat_here", "takeaway"])
-def test_order_is_saved_as_pending_payment(app, order_type):  # AC5, AC13
+@pytest.mark.parametrize("order_type, total", [("eat_here", 19000), ("takeaway", 22000)])
+def test_order_is_saved_as_pending_payment(app, order_type, total):  # AC5, AC13
     response = send_order(app, order_type=order_type)
     assert response.status_code == 201
     order = run_sql(app, "SELECT * FROM orders")[0]
     assert (order["status"], order["order_type"], order["total_paise"]) == (
-        "pending_payment", order_type, 19000,
+        "pending_payment", order_type, total,
     )
     assert response.json["order_url"] == f"/orders/{order['public_id']}"
     items = run_sql(app, "SELECT * FROM order_items ORDER BY id")

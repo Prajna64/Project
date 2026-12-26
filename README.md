@@ -32,6 +32,10 @@ After downloading new code, run steps 1 (second command) and 3 again. This adds 
 Open http://localhost:5000/kitchen and log in with the kitchen password. Tap "Turn on sound" to hear a beep for each new order.
 Keep the screen awake and the page in front, because browsers slow down hidden pages.
 
+## Takeaway charge and GST
+The takeaway charge, GST rate and GSTIN are at the top of `app/bill.py`. Restart the app after changing them. Old bills do not change.
+**The GST values are samples.** The owner or accountant must confirm them before real customers use the app.
+
 ## New Wi-Fi address
 If your Wi-Fi address changes, update `BASE_URL` and run `generate_qr` again.
 

@@ -116,7 +116,7 @@ def test_full_order(app, page):  # AC5, AC13
     page.wait_for_url("**/orders/*")
     expect(page.locator("main")).to_contain_text("Pending payment")
     expect(page.locator(".service-type")).to_have_text("Takeaway")
-    expect(page.locator(".total-row strong")).to_have_text("₹110")
+    expect(page.locator(".total-row strong")).to_have_text("₹130")  # 110 + 2 pieces x 10
     assert_fits_phone(page)  # AC11
     assert count_orders(app) == 1
     page.go_back()  # the cart is empty after ordering
@@ -189,6 +189,7 @@ def test_late_answer_does_not_replace_a_newer_one(page):
 def test_item_that_sells_out_can_be_removed(app, page):  # AC7
     add_and_open_cart(page, DOSA, COFFEE)
     page.get_by_label("Eat here").check()
+    expect(page.locator("#confirm-button")).to_be_enabled()  # the new prices have arrived
     set_available(app, DOSA, 0)  # sells out while the cart page is open
     page.click("#confirm-button")
     expect(page.locator("#cart-message")).to_contain_text("Masala Dosa")

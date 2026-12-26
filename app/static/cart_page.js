@@ -31,7 +31,10 @@ async function refreshCart() {
 
   let result;
   try {
-    result = await postJson("/api/cart", { items: cartItems(cart) });
+    result = await postJson("/api/cart", {
+      items: cartItems(cart),
+      order_type: cart.orderType,
+    });
   } catch {
     if (thisRefresh === latestRefresh) showMessage(NETWORK_MESSAGE, true);
     return;
@@ -47,6 +50,10 @@ async function refreshCart() {
 
 function showCart(cart, priced) {
   document.getElementById("cart-lines").replaceChildren(...priced.lines.map(createLine));
+  document.getElementById("cart-items-total").textContent = priced.items_total;
+  document.getElementById("cart-takeaway").hidden = !priced.takeaway_label;
+  document.getElementById("cart-takeaway-label").textContent = priced.takeaway_label;
+  document.getElementById("cart-takeaway-charge").textContent = priced.takeaway_charge;
   document.getElementById("cart-total").textContent = priced.total;
   for (const radio of document.getElementsByName("order-type")) {
     radio.checked = radio.value === cart.orderType;
@@ -128,7 +135,7 @@ document.getElementById("retry-button").addEventListener("click", refreshCart);
 for (const radio of document.getElementsByName("order-type")) {
   radio.addEventListener("change", () => {
     setOrderType(radio.value);
-    showMessage("");
+    refreshCart(); // takeaway changes the total
   });
 }
 

@@ -15,14 +15,19 @@
 
   <div id="cart-content" hidden>
     <ul class="item-list" id="cart-lines"></ul>
-    <p class="total-row"><span>Total (includes GST)</span> <strong id="cart-total"></strong></p>
-
     <fieldset class="order-types">
       <legend>Where will you eat?</legend>
       {% for value, label in order_types.items() %}
-      <label><input type="radio" name="order-type" value="{{ value }}"> {{ label }}</label>
+      <label><input type="radio" name="order-type" value="{{ value }}"> {{ label }}
+        {%- if value == "takeaway" %} (+{{ takeaway_charge | rupees }} per piece){% endif %}</label>
       {% endfor %}
     </fieldset>
+
+    <p class="bill-row"><span>Items total</span> <span id="cart-items-total"></span></p>
+    <p class="bill-row" id="cart-takeaway" hidden>
+      <span id="cart-takeaway-label"></span> <span id="cart-takeaway-charge"></span>
+    </p>
+    <p class="total-row"><span>Total (includes GST)</span> <strong id="cart-total"></strong></p>
 
     <button type="button" class="main-button" id="confirm-button">Confirm order</button>
   </div>
