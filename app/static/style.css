@@ -1,0 +1,98 @@
+/* Written for phones first. Larger screens show the same page, centred. */
+
+:root {
+  --text: #26211c;
+  --muted: #665e55;
+  --line: #e4ddd3;
+  --brand: #8a2f1b;
+  --background: #fbf8f3;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0 auto;
+  max-width: 640px;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+/* Restaurant name and service type */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--brand);
+  color: white;
+}
+
+.page-header h1 { margin: 0; font-size: 1.3rem; }
+
+.service-type {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: white;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* Category links stay at the top while scrolling */
+.category-links {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 8px;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+}
+
+.category-links a {
+  padding: 12px 8px;
+  color: var(--brand);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main { padding: 0 16px 32px; }
+
+/* Stops the sticky links from covering the heading after a tap */
+section { scroll-margin-top: 96px; }
+
+h2 { margin: 24px 0 4px; font-size: 1.15rem; }
+
+/* Menu items */
+.item-list { margin: 0; padding: 0; list-style: none; }
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item h3 { margin: 2px 0; font-size: 1rem; }
+.item p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.food-type { font-size: 0.75rem; font-weight: 700; }
+.veg { color: #1d6b2f; }
+.non-veg { color: #a3231a; }
+
+.item-side { flex-shrink: 0; text-align: right; }
+
+.item-unavailable h3,
+.item-unavailable strong { color: var(--muted); text-decoration: line-through; }
+
+.not-available { display: block; color: var(--muted); font-size: 0.8rem; }
+
+/* Page not found */
+.message-page { padding-top: 80px; text-align: center; }
