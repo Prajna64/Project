@@ -88,8 +88,16 @@ def show_order(public_id):
     items = get_db().execute(
         "SELECT * FROM order_items WHERE order_id = ? ORDER BY id", (order["id"],)
     ).fetchall()
+    payment = get_db().execute(
+        "SELECT id FROM payments WHERE order_id = ?", (order["id"],)
+    ).fetchone()
     return render_template(
-        "order.html", order=order, items=items, order_type=ORDER_TYPES[order["order_type"]]
+        "order.html",
+        order=order,
+        items=items,
+        order_type=ORDER_TYPES[order["order_type"]],
+        is_paid=order["status"] == "paid",
+        payment_started=payment is not None,
     )
 
 

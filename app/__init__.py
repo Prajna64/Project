@@ -9,6 +9,7 @@ from app import db
 from app.money import format_rupees
 from app.routes.menu import menu_bp
 from app.routes.orders import orders_bp
+from app.routes.payments import payments_bp
 
 
 def create_app(test_config=None):
@@ -21,6 +22,9 @@ def create_app(test_config=None):
         BASE_URL=os.getenv("BASE_URL", "http://localhost:5000"),
         DATABASE=os.path.join(app.instance_path, "restaurant.db"),
         MAX_ITEM_QUANTITY=10,  # the most a customer can order of one item
+        PAYMENT_TIME_LIMIT_MINUTES=30,  # an older order cannot be paid
+        RAZORPAY_KEY_ID=os.getenv("RAZORPAY_KEY_ID", "").strip(),
+        RAZORPAY_KEY_SECRET=os.getenv("RAZORPAY_KEY_SECRET", "").strip(),
     )
     if test_config:
         app.config.update(test_config)
@@ -31,5 +35,6 @@ def create_app(test_config=None):
     app.teardown_appcontext(db.close_db)
     app.register_blueprint(menu_bp)
     app.register_blueprint(orders_bp)
+    app.register_blueprint(payments_bp)
     app.add_template_filter(format_rupees, "rupees")
     return app

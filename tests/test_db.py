@@ -60,7 +60,7 @@ def test_create_tables_creates_all_tables(empty_app):
         create_tables()
         rows = get_db().execute("SELECT name FROM sqlite_master WHERE type = 'table'")
         assert {row["name"] for row in rows} == {
-            "categories", "menu_items", "orders", "order_items",
+            "categories", "menu_items", "orders", "order_items", "payments",
         }
 
 

@@ -37,3 +37,14 @@ CREATE TABLE IF NOT EXISTS order_items (
     unit_price_paise INTEGER NOT NULL CHECK (unit_price_paise > 0),
     quantity         INTEGER NOT NULL CHECK (quantity > 0)
 );
+
+-- One row per order, created when the customer first taps Pay.
+CREATE TABLE IF NOT EXISTS payments (
+    id                  INTEGER PRIMARY KEY,
+    order_id            INTEGER NOT NULL UNIQUE REFERENCES orders (id),
+    razorpay_order_id   TEXT    NOT NULL UNIQUE,
+    razorpay_payment_id TEXT    UNIQUE,  -- empty until paid
+    amount_paise        INTEGER NOT NULL CHECK (amount_paise > 0),
+    created_at          TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,  -- UTC
+    paid_at             TEXT    -- UTC, empty until paid
+);
