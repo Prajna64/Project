@@ -1,4 +1,5 @@
-// Menu page: the Add, + and - buttons, and the cart bar at the bottom.
+// Menu page: the Add, + and - buttons, the cart bar at the bottom,
+// and the link to the latest order.
 
 function showMenuQuantities() {
   const cart = loadCart();
@@ -25,7 +26,19 @@ for (const box of document.querySelectorAll(".quantity")) {
   box.querySelector(".minus").addEventListener("click", () => change(-1));
 }
 
+function showLastOrder() {
+  const orderUrl = loadLastOrder();
+  const link = document.getElementById("last-order");
+  link.hidden = !orderUrl;
+  if (orderUrl) link.href = orderUrl;
+}
+
+function refreshMenu() {
+  showMenuQuantities();
+  showLastOrder();
+}
+
 // "pageshow" also runs when the customer comes back with the Back button.
-window.addEventListener("pageshow", showMenuQuantities);
-// "storage" runs when the cart changes in another tab.
-window.addEventListener("storage", showMenuQuantities);
+window.addEventListener("pageshow", refreshMenu);
+// "storage" runs when the cart or the latest order changes in another tab.
+window.addEventListener("storage", refreshMenu);

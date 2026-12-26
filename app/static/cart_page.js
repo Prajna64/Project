@@ -107,6 +107,7 @@ async function confirmOrder() {
   }
   if (result.ok) {
     clearCart();
+    saveLastOrder(result.body.order_url);
     window.location.href = result.body.order_url;
     return;
   }

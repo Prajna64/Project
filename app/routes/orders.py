@@ -11,6 +11,7 @@ from flask import Blueprint, abort, current_app, jsonify, render_template, reque
 
 from app.db import get_db
 from app.money import format_rupees
+from app.tokens import get_token_number
 
 orders_bp = Blueprint("orders", __name__)
 
@@ -98,6 +99,7 @@ def show_order(public_id):
         order_type=ORDER_TYPES[order["order_type"]],
         is_paid=order["status"] == "paid",
         payment_started=payment is not None,
+        token_number=get_token_number(order["id"]),
     )
 
 

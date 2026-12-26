@@ -48,3 +48,13 @@ CREATE TABLE IF NOT EXISTS payments (
     created_at          TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,  -- UTC
     paid_at             TEXT    -- UTC, empty until paid
 );
+
+-- One token per paid order. The same number cannot be used twice on one day.
+CREATE TABLE IF NOT EXISTS tokens (
+    id           INTEGER PRIMARY KEY,
+    order_id     INTEGER NOT NULL UNIQUE REFERENCES orders (id),
+    token_date   TEXT    NOT NULL,  -- date in India, such as 2026-12-26
+    token_number INTEGER NOT NULL CHECK (token_number > 0),
+    created_at   TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,  -- UTC
+    UNIQUE (token_date, token_number)
+);

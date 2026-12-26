@@ -65,3 +65,14 @@ function clearCart() {
 function countItems(cart) {
   return Object.values(cart.quantities).reduce((sum, quantity) => sum + quantity, 0);
 }
+
+// Remembers the page of the latest order, so the customer can find the token again.
+function saveLastOrder(orderUrl) {
+  localStorage.setItem("lastOrder", orderUrl);
+}
+
+// Returns the link, or "" if there is none or the saved text is damaged.
+function loadLastOrder() {
+  const orderUrl = localStorage.getItem("lastOrder") || "";
+  return /^\/orders\/[\w-]+$/.test(orderUrl) ? orderUrl : "";
+}

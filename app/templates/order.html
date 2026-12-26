@@ -9,10 +9,18 @@
 </header>
 
 <main>
+  {% if token_number %}
+  <section class="token">
+    <h2>Your token number</h2>
+    <p class="token-number">{{ token_number }}</p>
+    <p>Please keep this page open. Collect your food at the counter when your number is called.</p>
+  </section>
+  {% endif %}
+
   <p class="order-status">
     {% if is_paid %}
     <strong>Paid</strong><br>
-    We have received your payment. Token numbers are not ready yet; they come in the next feature.
+    We have received your payment.
     {% else %}
     <strong>Pending payment</strong><br>
     Your order is saved but not paid. You will get a token only after payment.

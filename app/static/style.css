@@ -196,3 +196,24 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 /* Payment (Feature 3) */
 .payment-message { font-weight: 700; }
+
+/* Token (Feature 4) */
+.token {
+  margin: 16px 0;
+  padding: 16px;
+  border: 2px solid var(--brand);
+  border-radius: 6px;
+  background: white;
+  text-align: center;
+}
+
+.token h2, .token p { margin: 0; }
+
+.token .token-number {
+  color: var(--brand);
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.last-order { display: block; padding: 12px 16px; color: var(--brand); font-weight: 700; }
