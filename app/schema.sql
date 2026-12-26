@@ -66,3 +66,15 @@ CREATE TABLE IF NOT EXISTS kitchen_orders (
                CHECK (status IN ('new', 'preparing', 'ready', 'collected')),
     updated_at TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP  -- UTC
 );
+
+-- Takeaway charge and GST of an order (Feature 6). An order made before Feature 6 has no row here.
+-- The values are copied here, so later changes do not change old bills.
+CREATE TABLE IF NOT EXISTS order_bills (
+    order_id               INTEGER PRIMARY KEY REFERENCES orders (id),
+    charge_per_piece_paise INTEGER NOT NULL CHECK (charge_per_piece_paise >= 0),
+    takeaway_charge_paise  INTEGER NOT NULL CHECK (takeaway_charge_paise >= 0),
+    gst_rate               INTEGER NOT NULL CHECK (gst_rate >= 0),  -- 500 = 5%
+    cgst_paise             INTEGER NOT NULL CHECK (cgst_paise >= 0),
+    sgst_paise             INTEGER NOT NULL CHECK (sgst_paise >= 0),
+    gstin                  TEXT    NOT NULL
+);

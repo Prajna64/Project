@@ -1,4 +1,5 @@
 """Feature 2: the cart page, and saving an order as "pending payment".
+Feature 6 adds the takeaway charge to the total, and the bill to the order page.
 
 The phone sends only item ids and quantities. Every name and price comes from our database.
 """
@@ -9,6 +10,7 @@ import sqlite3
 
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, url_for
 
+from app.bill import TAKEAWAY_CHARGE_PAISE, charge_per_piece, get_bill, save_bill
 from app.db import get_db
 from app.kitchen import CUSTOMER_MESSAGES, get_kitchen_status
 from app.money import format_rupees
@@ -38,13 +40,20 @@ def show_cart_error(error):
 @orders_bp.get("/cart")
 def show_cart():
     """The cart is stored on the phone, so cart_page.js fills in the items."""
-    return render_template("cart.html", order_types=ORDER_TYPES)
+    return render_template(
+        "cart.html", order_types=ORDER_TYPES, takeaway_charge=TAKEAWAY_CHARGE_PAISE
+    )
 
 
 @orders_bp.post("/api/cart")
 def preview_cart():
-    """Return names, prices and the total for a cart. Saves nothing."""
-    lines, total_paise = price_cart(read_quantities(read_json()))
+    """Return names, prices, the takeaway charge and the total for a cart. Saves nothing."""
+    data = read_json()
+    lines, items_total = price_cart(read_quantities(data))
+    # The customer may not have chosen yet. Then there is no charge, and confirming is refused.
+    order_type = data.get("order_type")
+    pieces = count_pieces(lines)
+    charge = charge_per_piece(order_type) * pieces
     return jsonify(
         lines=[
             {
@@ -57,7 +66,11 @@ def preview_cart():
             }
             for line in lines
         ],
-        total=format_rupees(total_paise),
+        items_total=format_rupees(items_total),
+        # "" means that no charge line is shown
+        takeaway_label=takeaway_label(pieces, charge_per_piece(order_type)) if charge else "",
+        takeaway_charge=format_rupees(charge),
+        total=format_rupees(items_total + charge),
     )
 
 
@@ -94,10 +107,14 @@ def show_order(public_id):
         "SELECT id FROM payments WHERE order_id = ?", (order["id"],)
     ).fetchone()
     kitchen_status = get_kitchen_status(order["id"])
+    bill = get_bill(order)
+    pieces = sum(item["quantity"] for item in items)
     return render_template(
         "order.html",
         order=order,
         items=items,
+        bill=bill,
+        takeaway_label=takeaway_label(pieces, bill["charge_per_piece_paise"]) if bill else "",
         order_type=ORDER_TYPES[order["order_type"]],
         is_paid=order["status"] == "paid",
         payment_started=payment is not None,
@@ -149,7 +166,7 @@ def read_quantities(data):
 
 
 def price_cart(quantities):
-    """Return the cart lines and the total in paise, using prices from our database.
+    """Return the cart lines and the items total in paise, using prices from our database.
 
     A line that cannot be ordered has a "problem" and is not part of the total.
     """
@@ -175,8 +192,17 @@ def price_cart(quantities):
     return lines, total_paise
 
 
+def count_pieces(lines):
+    """Count the pieces that can be ordered: 2 dosas and 1 coffee are 3 pieces."""
+    return sum(line["quantity"] for line in lines if not line["problem"])
+
+
+def takeaway_label(pieces, charge_paise):
+    return f"Takeaway charge ({pieces} × {format_rupees(charge_paise)})"
+
+
 def save_order(quantities, order_type, checkout_key):
-    """Save the order. Returns (public_id, is_new).
+    """Save the order with its items and bill. Returns (public_id, is_new).
 
     The same checkout key always gives the same order, so a double tap is safe.
     """
@@ -184,13 +210,15 @@ def save_order(quantities, order_type, checkout_key):
     if existing_id:
         return existing_id, False
 
-    lines, total_paise = price_cart(quantities)
+    lines, items_total = price_cart(quantities)
     problem_names = [line["name"] for line in lines if line["problem"]]
     if problem_names:
         raise CartError(
             f"You cannot order this now: {', '.join(problem_names)}. Please remove it.", 409
         )
 
+    takeaway_charge = charge_per_piece(order_type) * count_pieces(lines)
+    total_paise = items_total + takeaway_charge
     public_id = secrets.token_urlsafe(16)
     db = get_db()
     try:
@@ -213,6 +241,7 @@ def save_order(quantities, order_type, checkout_key):
                     for line in lines
                 ],
             )
+            save_bill(order_id, order_type, takeaway_charge, total_paise)
     except sqlite3.IntegrityError:
         # Two taps arrived at the same moment and the other one was saved first.
         existing_id = find_order_by_key(checkout_key)

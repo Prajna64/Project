@@ -35,7 +35,7 @@ def test_token_is_shown_after_paying(app, page, fake_razorpay, last_number, expe
             )
             get_db().commit()
     page.wait_for_function("Boolean(window.Razorpay)")
-    finish_payment(page, fake_razorpay.pay(open_window(page), 8000))
+    finish_payment(page, fake_razorpay.pay(open_window(page), 9000))
     expect(page.locator(".token-number")).to_have_text(expected)
     assert_fits_phone(page)
     page.reload()
