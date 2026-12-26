@@ -58,3 +58,11 @@ CREATE TABLE IF NOT EXISTS tokens (
     created_at   TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,  -- UTC
     UNIQUE (token_date, token_number)
 );
+
+-- Kitchen progress of a paid order (Feature 5). A paid order with no row here is "new".
+CREATE TABLE IF NOT EXISTS kitchen_orders (
+    order_id   INTEGER PRIMARY KEY REFERENCES orders (id),
+    status     TEXT    NOT NULL DEFAULT 'new'
+               CHECK (status IN ('new', 'preparing', 'ready', 'collected')),
+    updated_at TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP  -- UTC
+);

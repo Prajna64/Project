@@ -12,6 +12,7 @@ from app import create_app, razorpay_api
 from scripts.seed_data import seed
 
 SECRET = "fake-secret-for-tests"
+KITCHEN_PASSWORD = "test-kitchen"
 
 # A pretend payment window. Tests call its functions to act like the customer.
 FAKE_CHECKOUT = """
@@ -77,6 +78,8 @@ def empty_app(tmp_path):
         "RESTAURANT_NAME": "Test Restaurant",
         "RAZORPAY_KEY_ID": "rzp_test_fake",  # tests never use the real keys
         "RAZORPAY_KEY_SECRET": SECRET,
+        "KITCHEN_PASSWORD": KITCHEN_PASSWORD,
+        "SECRET_KEY": "fake-cookie-key",
     })
 
 

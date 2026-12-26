@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Kitchen login - {{ config.RESTAURANT_NAME }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Kitchen login</h1>
+</header>
+
+<main>
+  {% if is_set_up %}
+  <form class="login-form" method="post">
+    <label for="password">Kitchen password</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required autofocus>
+    {% if error %}<p class="error-message" role="alert">{{ error }}</p>{% endif %}
+    <button type="submit" class="main-button">Log in</button>
+  </form>
+  {% else %}
+  <p>The kitchen dashboard is not set up yet. Add KITCHEN_PASSWORD and SECRET_KEY to the .env file, then restart the app.</p>
+  {% endif %}
+</main>
+{% endblock %}

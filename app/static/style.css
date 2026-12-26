@@ -217,3 +217,74 @@ button:disabled { opacity: 0.45; cursor: default; }
 }
 
 .last-order { display: block; padding: 12px 16px; color: var(--brand); font-weight: 700; }
+
+/* Kitchen progress on the customer's order page (Feature 5) */
+.token .kitchen-status { margin: 4px 0 12px; font-size: 1.2rem; font-weight: 700; }
+.kitchen-status[data-status="ready"] { padding: 8px; border-radius: 6px; background: #1d6b2f; color: white; }
+
+/* Kitchen login and dashboard (Feature 5) */
+.login-form { display: grid; gap: 12px; padding-top: 24px; }
+.login-form p { margin: 0; }
+
+.login-form input {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  font: inherit;
+}
+
+body.kitchen { max-width: none; }
+
+.kitchen-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.kitchen-tools button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid white;
+  border-radius: 6px;
+  background: none;
+  color: white;
+}
+
+/* Stays visible while scrolling, because an old list could hide new orders */
+.connection-warning {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 16px;
+  background: #a3231a;
+  color: white;
+  font-weight: 700;
+}
+
+.kitchen-groups { display: grid; gap: 0 24px; }
+.group-empty { margin: 8px 0; color: var(--muted); }
+
+.kitchen-card {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+
+.kitchen-card-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.kitchen-token { margin: 0; color: var(--brand); font-size: 2.6rem; line-height: 1.1; }
+.kitchen-time { margin-left: auto; color: var(--muted); }
+.kitchen-items { margin: 8px 0 12px; padding: 0; list-style: none; font-size: 1.15rem; overflow-wrap: anywhere; }
+
+.undo-button {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  background: white;
+  color: var(--brand);
+}
+
+@media (min-width: 700px) {
+  .kitchen-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .collected-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+}
