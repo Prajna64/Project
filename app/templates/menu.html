@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Menu - {{ config.RESTAURANT_NAME }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>{{ config.RESTAURANT_NAME }}</h1>
+  <span class="service-type">Self Service</span>
+</header>
+
+<nav class="category-links" aria-label="Menu categories">
+  {% for category in categories %}
+  <a href="#category-{{ category.id }}">{{ category.name }}</a>
+  {% endfor %}
+</nav>
+
+<main>
+  {% for category in categories %}
+  <section id="category-{{ category.id }}">
+    <h2>{{ category.name }}</h2>
+    <ul class="item-list">
+      {% for item in category.dishes %}
+      <li class="item {% if not item.is_available %}item-unavailable{% endif %}">
+        <div>
+          <span class="food-type {{ 'veg' if item.is_veg else 'non-veg' }}">
+            {{ "Veg" if item.is_veg else "Non-veg" }}
+          </span>
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+        <div class="item-side">
+          <strong>{{ item.price_paise | rupees }}</strong>
+          {% if not item.is_available %}
+          <span class="not-available">Not available</span>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <p>The menu is not ready yet. Please ask our staff for help.</p>
+  {% endfor %}
+</main>
+{% endblock %}
