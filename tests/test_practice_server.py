@@ -7,7 +7,9 @@ import pytest
 from playwright.sync_api import expect
 from werkzeug.serving import make_server
 
-from scripts.practice_server import PRACTICE_DATABASE, create_practice_app
+from scripts.practice_server import (
+    PRACTICE_DATABASE, PRACTICE_KITCHEN_PASSWORD, create_practice_app
+)
 from test_browser_token import confirm_order
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -69,3 +71,10 @@ def test_real_app_has_no_practice_payment(app):
     code = [file for file in files if file.suffix in {".py", ".html", ".js"}]
     assert code
     assert all("practice" not in file.read_text(encoding="utf-8").lower() for file in code)
+
+
+def test_practice_kitchen_login(practice_app):
+    client = practice_app.test_client()
+    response = client.post("/kitchen/login", data={"password": PRACTICE_KITCHEN_PASSWORD})
+    assert response.location == "/kitchen"
+    assert client.get("/kitchen").status_code == 200

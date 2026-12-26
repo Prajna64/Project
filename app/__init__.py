@@ -7,6 +7,7 @@ from flask import Flask
 
 from app import db
 from app.money import format_rupees
+from app.routes.kitchen import kitchen_bp
 from app.routes.menu import menu_bp
 from app.routes.orders import orders_bp
 from app.routes.payments import payments_bp
@@ -25,6 +26,9 @@ def create_app(test_config=None):
         PAYMENT_TIME_LIMIT_MINUTES=30,  # an older order cannot be paid
         RAZORPAY_KEY_ID=os.getenv("RAZORPAY_KEY_ID", "").strip(),
         RAZORPAY_KEY_SECRET=os.getenv("RAZORPAY_KEY_SECRET", "").strip(),
+        KITCHEN_PASSWORD=os.getenv("KITCHEN_PASSWORD", "").strip(),
+        SECRET_KEY=os.getenv("SECRET_KEY", "").strip(),  # signs the kitchen login cookie
+        SESSION_COOKIE_SAMESITE="Strict",  # other websites cannot use the login
     )
     if test_config:
         app.config.update(test_config)
@@ -36,5 +40,6 @@ def create_app(test_config=None):
     app.register_blueprint(menu_bp)
     app.register_blueprint(orders_bp)
     app.register_blueprint(payments_bp)
+    app.register_blueprint(kitchen_bp)
     app.add_template_filter(format_rupees, "rupees")
     return app

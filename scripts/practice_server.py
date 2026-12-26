@@ -15,6 +15,7 @@ from app import create_app, razorpay_api
 from scripts.seed_data import seed
 
 PRACTICE_SECRET = "practice-only"
+PRACTICE_KITCHEN_PASSWORD = "practice-kitchen"
 PRACTICE_DATABASE = Path(__file__).resolve().parent.parent / "instance" / "practice.db"
 CHECKOUT_FILE = Path(__file__).resolve().parent / "practice_checkout.js"
 REAL_CHECKOUT = "https://checkout.razorpay.com/v1/checkout.js"
@@ -27,6 +28,8 @@ def create_practice_app(database=PRACTICE_DATABASE):
         "RESTAURANT_NAME": "PRACTICE Restaurant",
         "RAZORPAY_KEY_ID": "rzp_test_practice",
         "RAZORPAY_KEY_SECRET": PRACTICE_SECRET,
+        "KITCHEN_PASSWORD": PRACTICE_KITCHEN_PASSWORD,
+        "SECRET_KEY": PRACTICE_SECRET,
     })
     amounts = {}   # pretend Razorpay order id -> amount
     payments = {}  # pretend Razorpay order id -> list of payment attempts
@@ -85,5 +88,6 @@ def create_practice_app(database=PRACTICE_DATABASE):
 
 if __name__ == "__main__":
     print("PRACTICE server: payments are pretend.")
+    print(f"Kitchen: http://127.0.0.1:5001/kitchen  Password: {PRACTICE_KITCHEN_PASSWORD}")
     # 127.0.0.1 means that only this computer can open it.
     create_practice_app().run(host="127.0.0.1", port=5001)

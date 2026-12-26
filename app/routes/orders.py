@@ -10,6 +10,7 @@ import sqlite3
 from flask import Blueprint, abort, current_app, jsonify, render_template, request, url_for
 
 from app.db import get_db
+from app.kitchen import CUSTOMER_MESSAGES, get_kitchen_status
 from app.money import format_rupees
 from app.tokens import get_token_number
 
@@ -92,6 +93,7 @@ def show_order(public_id):
     payment = get_db().execute(
         "SELECT id FROM payments WHERE order_id = ?", (order["id"],)
     ).fetchone()
+    kitchen_status = get_kitchen_status(order["id"])
     return render_template(
         "order.html",
         order=order,
@@ -100,7 +102,21 @@ def show_order(public_id):
         is_paid=order["status"] == "paid",
         payment_started=payment is not None,
         token_number=get_token_number(order["id"]),
+        kitchen_status=kitchen_status,
+        kitchen_message=CUSTOMER_MESSAGES[kitchen_status],
     )
+
+
+@orders_bp.get("/api/orders/<public_id>/status")
+def show_kitchen_status(public_id):
+    """Tell the customer's order page which step the kitchen is at."""
+    order = get_db().execute(
+        "SELECT id FROM orders WHERE public_id = ? AND status = 'paid'", (public_id,)
+    ).fetchone()
+    if order is None:
+        return jsonify(message="We could not find this paid order."), 404
+    status = get_kitchen_status(order["id"])
+    return jsonify(status=status, message=CUSTOMER_MESSAGES[status])
 
 
 # --- Helper functions ---
