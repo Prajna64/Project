@@ -30,7 +30,16 @@
         </div>
         <div class="item-side">
           <strong>{{ item.price_paise | rupees }}</strong>
-          {% if not item.is_available %}
+          {% if item.is_available %}
+          <div class="quantity" data-item-id="{{ item.id }}">
+            <button type="button" class="add-button" aria-label="Add {{ item.name }}">Add</button>
+            <div class="stepper" hidden>
+              <button type="button" class="minus" aria-label="Remove one {{ item.name }}">−</button>
+              <span class="count"></span>
+              <button type="button" class="plus" aria-label="Add one more {{ item.name }}">+</button>
+            </div>
+          </div>
+          {% else %}
           <span class="not-available">Not available</span>
           {% endif %}
         </div>
@@ -42,4 +51,14 @@
   <p>The menu is not ready yet. Please ask our staff for help.</p>
   {% endfor %}
 </main>
+
+<a class="cart-bar" id="cart-bar" href="{{ url_for('orders.show_cart') }}" hidden>
+  <span id="cart-count"></span>
+  <span>View cart</span>
+</a>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='cart.js') }}"></script>
+<script src="{{ url_for('static', filename='menu.js') }}"></script>
 {% endblock %}

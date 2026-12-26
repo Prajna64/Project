@@ -16,3 +16,24 @@ CREATE TABLE IF NOT EXISTS menu_items (
     is_available INTEGER NOT NULL DEFAULT 1 CHECK (is_available IN (0, 1)),
     UNIQUE (category_id, name)
 );
+
+-- A confirmed order. It gets a token only after payment (Feature 4).
+CREATE TABLE IF NOT EXISTS orders (
+    id           INTEGER PRIMARY KEY,
+    public_id    TEXT    NOT NULL UNIQUE,  -- random code used in the order page link
+    checkout_key TEXT    NOT NULL UNIQUE,  -- stops a double tap from creating two orders
+    order_type   TEXT    NOT NULL CHECK (order_type IN ('eat_here', 'takeaway')),
+    status       TEXT    NOT NULL DEFAULT 'pending_payment',
+    total_paise  INTEGER NOT NULL CHECK (total_paise > 0),
+    created_at   TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP  -- UTC
+);
+
+-- The name and price are copied here, so menu changes do not change old orders.
+CREATE TABLE IF NOT EXISTS order_items (
+    id               INTEGER PRIMARY KEY,
+    order_id         INTEGER NOT NULL REFERENCES orders (id),
+    menu_item_id     INTEGER NOT NULL REFERENCES menu_items (id),
+    item_name        TEXT    NOT NULL,
+    unit_price_paise INTEGER NOT NULL CHECK (unit_price_paise > 0),
+    quantity         INTEGER NOT NULL CHECK (quantity > 0)
+);

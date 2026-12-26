@@ -1,7 +1,7 @@
 # QR Self-Ordering System
 
-Self-service restaurant: customers scan one QR code near the billing counter to see the menu.
-Cart, payment, token and kitchen features will be added one at a time.
+Self-service restaurant: customers scan one QR code near the billing counter, choose items and confirm an order.
+Payment, token and kitchen features will be added one at a time.
 
 ## Run the project (Windows PowerShell)
 
@@ -23,12 +23,15 @@ Cart, payment, token and kitchen features will be added one at a time.
    ```
 5. Connect your phone to the same Wi-Fi and scan `qr_codes/counter_qr.png`.
 
+After downloading new code, run steps 1 (second command) and 3 again. This adds new packages and database tables, and keeps your existing data.
+
 If your Wi-Fi address changes, update `BASE_URL` and run `generate_qr` again.
 
 ## Run the tests
 ```
 .venv\Scripts\python -m pytest
 ```
+The cart tests run in a hidden Microsoft Edge window, so Edge must be installed.
 
 ## Folders
 | Folder | What is inside |

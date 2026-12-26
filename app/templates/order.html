@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Your order - {{ config.RESTAURANT_NAME }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Your order</h1>
+  <span class="service-type">{{ order_type }}</span>
+</header>
+
+<main>
+  <p class="order-status">
+    <strong>Pending payment</strong><br>
+    Your order is saved but not paid. You will get a token only after payment.
+  </p>
+
+  <ul class="item-list">
+    {% for item in items %}
+    <li class="item">
+      <div>
+        <h3>{{ item.item_name }}</h3>
+        <p>{{ item.quantity }} × {{ item.unit_price_paise | rupees }}</p>
+      </div>
+      <strong>{{ (item.quantity * item.unit_price_paise) | rupees }}</strong>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="total-row"><span>Total (includes GST)</span> <strong>{{ order.total_paise | rupees }}</strong></p>
+
+  <p>Want to change something? <a href="{{ url_for('menu.show_menu') }}">Start a new order</a></p>
+</main>
+{% endblock %}

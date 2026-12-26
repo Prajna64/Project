@@ -6,7 +6,8 @@
   <title>{% block title %}{{ config.RESTAURANT_NAME }}{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body data-max-quantity="{{ config.MAX_ITEM_QUANTITY }}">
   {% block content %}{% endblock %}
+  {% block scripts %}{% endblock %}
 </body>
 </html>

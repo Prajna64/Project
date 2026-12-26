@@ -96,3 +96,100 @@ h2 { margin: 24px 0 4px; font-size: 1.15rem; }
 
 /* Page not found */
 .message-page { padding-top: 80px; text-align: center; }
+
+/* Cart and order (Feature 2) */
+[hidden] { display: none !important; }
+
+button { font: inherit; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: default; }
+
+.page-header a { flex-shrink: 0; color: white; }
+
+.add-button {
+  min-width: 76px;
+  min-height: 44px;
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  background: white;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.item-side .add-button, .stepper { margin-top: 8px; }
+
+.stepper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--brand);
+  border-radius: 6px;
+  background: white;
+  color: var(--brand);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.count { min-width: 32px; text-align: center; font-weight: 700; }
+
+/* Stays at the bottom of the menu while scrolling */
+.cart-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  background: var(--brand);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.remove-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 1.1rem;
+}
+
+.order-types {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.order-types legend { font-weight: 700; }
+.order-types label { display: inline-block; padding: 10px 16px 10px 0; }
+
+.main-button {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--brand);
+  color: white;
+  font-weight: 700;
+}
+
+.item .line-problem, .error-message { color: #a3231a; font-weight: 700; }
+
+.order-status {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
