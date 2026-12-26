@@ -1,4 +1,5 @@
 """Feature 3: starts a payment, checks it with Razorpay and marks the order as paid.
+Marking an order as paid also creates its token (Feature 4).
 
 The phone is never trusted: the amount comes from our database and the result from Razorpay.
 """
@@ -11,6 +12,7 @@ from flask import Blueprint, current_app, jsonify, request
 from app import razorpay_api
 from app.db import get_db
 from app.razorpay_api import PaymentError
+from app.tokens import create_token
 
 payments_bp = Blueprint("payments", __name__)
 
@@ -183,9 +185,9 @@ def is_for_this_payment(attempt, payment):
 
 
 def mark_as_paid(order_id, razorpay_payment_id):
-    """Save the payment id and the "paid" status together. Doing it again changes nothing."""
+    """Save the payment id, the "paid" status and the token together. Doing it again changes nothing."""
     db = get_db()
-    with db:  # saves both, or nothing if there is an error
+    with db:  # saves everything, or nothing if there is an error
         db.execute(
             """
             UPDATE payments SET razorpay_payment_id = ?, paid_at = CURRENT_TIMESTAMP
@@ -194,3 +196,4 @@ def mark_as_paid(order_id, razorpay_payment_id):
             (razorpay_payment_id, order_id),
         )
         db.execute("UPDATE orders SET status = ? WHERE id = ?", (PAID, order_id))
+        create_token(order_id)

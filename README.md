@@ -1,7 +1,7 @@
 # QR Self-Ordering System
 
-Self-service restaurant: customers scan one QR code near the billing counter, choose items, confirm an order and pay with Razorpay (test mode).
-Token and kitchen features will be added one at a time.
+Self-service restaurant: customers scan one QR code near the billing counter, choose items, confirm an order, pay with Razorpay (test mode) and get a token number.
+The kitchen dashboard will be added next.
 
 ## Run the project (Windows PowerShell)
 
@@ -29,16 +29,23 @@ After downloading new code, run steps 1 (second command) and 3 again. This adds 
 
 If your Wi-Fi address changes, update `BASE_URL` and run `generate_qr` again.
 
+## Practice without Razorpay keys
+```
+.venv\Scripts\python -m scripts.practice_server
+```
+Open http://127.0.0.1:5001/ on the same computer. Payments are pretend, and it uses its own database (`instance/practice.db`).
+The real app never uses it.
+
 ## Run the tests
 ```
 .venv\Scripts\python -m pytest
 ```
-The cart and payment page tests run in a hidden Microsoft Edge window, so Edge must be installed.
+The page tests run in a hidden Microsoft Edge window, so Edge must be installed.
 
 ## Folders
 | Folder | What is inside |
 |---|---|
 | `specs/` | Requirements, workflow and tasks for each feature |
 | `app/` | The Flask app: routes, pages, styles and database code |
-| `scripts/` | Load sample data and create the QR image |
+| `scripts/` | Load sample data, create the QR image and run the practice server |
 | `tests/` | Automated tests |
