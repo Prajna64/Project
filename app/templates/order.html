@@ -10,8 +10,13 @@
 
 <main>
   <p class="order-status">
+    {% if is_paid %}
+    <strong>Paid</strong><br>
+    We have received your payment. Token numbers are not ready yet; they come in the next feature.
+    {% else %}
     <strong>Pending payment</strong><br>
     Your order is saved but not paid. You will get a token only after payment.
+    {% endif %}
   </p>
 
   <ul class="item-list">
@@ -27,6 +32,27 @@
   </ul>
   <p class="total-row"><span>Total (includes GST)</span> <strong>{{ order.total_paise | rupees }}</strong></p>
 
+  {% if is_paid %}
+  <p><a href="{{ url_for('menu.show_menu') }}">Start a new order</a></p>
+  {% else %}
+  <div id="payment"
+       data-url="{{ url_for('payments.start_payment', public_id=order.public_id) }}"
+       data-restaurant="{{ config.RESTAURANT_NAME }}"
+       data-started="{{ 'yes' if payment_started else 'no' }}">
+    <p class="payment-message" id="payment-message" role="status" hidden></p>
+    <button type="button" class="main-button" id="pay-button">Pay {{ order.total_paise | rupees }}</button>
+    <button type="button" class="main-button" id="check-button" hidden>Check payment</button>
+  </div>
+
   <p>Want to change something? <a href="{{ url_for('menu.show_menu') }}">Start a new order</a></p>
+  {% endif %}
 </main>
+{% endblock %}
+
+{% block scripts %}
+{% if not is_paid %}
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
+<script src="{{ url_for('static', filename='api.js') }}"></script>
+<script src="{{ url_for('static', filename='payment.js') }}"></script>
+{% endif %}
 {% endblock %}

@@ -4,23 +4,6 @@ const confirmButton = document.getElementById("confirm-button");
 const NETWORK_MESSAGE = "We could not reach the restaurant. Your cart is safe. Please check your internet and try again.";
 let latestRefresh = 0;
 
-// Sends data to the server. Returns { ok, body }. Throws an error if the network fails.
-async function postJson(url, data) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000); // stop waiting after 15 seconds
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-      signal: controller.signal,
-    });
-    return { ok: response.ok, body: await response.json() };
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 function cartItems(cart) {
   return Object.entries(cart.quantities).map(([id, quantity]) => ({ id: Number(id), quantity }));
 }

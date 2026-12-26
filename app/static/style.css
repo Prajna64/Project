@@ -193,3 +193,6 @@ button:disabled { opacity: 0.45; cursor: default; }
   border-radius: 6px;
   background: white;
 }
+
+/* Payment (Feature 3) */
+.payment-message { font-weight: 700; }

@@ -1,7 +1,7 @@
 # QR Self-Ordering System
 
-Self-service restaurant: customers scan one QR code near the billing counter, choose items and confirm an order.
-Payment, token and kitchen features will be added one at a time.
+Self-service restaurant: customers scan one QR code near the billing counter, choose items, confirm an order and pay with Razorpay (test mode).
+Token and kitchen features will be added one at a time.
 
 ## Run the project (Windows PowerShell)
 
@@ -12,6 +12,8 @@ Payment, token and kitchen features will be added one at a time.
    ```
 2. Copy `.env.example` to `.env`. Set `BASE_URL` to your computer's Wi-Fi address.
    Run `ipconfig` and look for "IPv4 Address" under Wi-Fi.
+   For payments, also add your Razorpay **test** keys. Without them, everything except payment works.
+   Restart the app after changing `.env`.
 3. Load the sample data and create the QR image:
    ```
    .venv\Scripts\python -m scripts.seed_data
@@ -31,7 +33,7 @@ If your Wi-Fi address changes, update `BASE_URL` and run `generate_qr` again.
 ```
 .venv\Scripts\python -m pytest
 ```
-The cart tests run in a hidden Microsoft Edge window, so Edge must be installed.
+The cart and payment page tests run in a hidden Microsoft Edge window, so Edge must be installed.
 
 ## Folders
 | Folder | What is inside |

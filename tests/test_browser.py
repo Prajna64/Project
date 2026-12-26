@@ -1,43 +1,11 @@
 """Tests for cart.js, menu.js and cart_page.js in a real browser (Microsoft Edge, hidden)."""
 
-import threading
-
 import pytest
-from playwright.sync_api import expect, sync_playwright
-from werkzeug.serving import make_server
+from playwright.sync_api import expect
 
 from app.db import get_db
 
 DOSA, COFFEE = 7, 10
-
-
-@pytest.fixture(scope="module")
-def browser():
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="msedge")
-        yield browser
-        browser.close()
-
-
-@pytest.fixture
-def page(app, browser):
-    """A phone-sized page connected to a real test server."""
-    server = make_server("127.0.0.1", 0, app, threaded=True)
-    thread = threading.Thread(target=server.serve_forever, args=(0.02,))  # stops quickly
-    thread.start()
-    context = browser.new_context(
-        base_url=f"http://127.0.0.1:{server.server_port}", viewport={"width": 360, "height": 740}
-    )
-    context.set_default_timeout(5000)
-    page = context.new_page()
-    errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
-    yield page
-    context.close()
-    server.shutdown()
-    thread.join()
-    server.server_close()
-    assert errors == []  # no JavaScript errors in any test
 
 
 def item(page, item_id):
