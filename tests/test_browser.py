@@ -1,4 +1,4 @@
-"""Tests for cart.js, menu.js and cart_page.js in a real browser (Microsoft Edge, hidden)."""
+"""Tests for cart.js, menu.js and cart_page.js in a real browser (Microsoft Edge or Google Chrome, hidden)."""
 
 import pytest
 from playwright.sync_api import expect
