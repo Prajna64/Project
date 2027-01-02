@@ -5,7 +5,7 @@ import hmac
 import threading
 
 import pytest
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 from werkzeug.serving import make_server
 
 from app import create_app, razorpay_api
@@ -94,7 +94,12 @@ def app(empty_app):
 @pytest.fixture(scope="session")
 def browser():
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="msedge")
+        try:
+            browser = playwright.chromium.launch(channel="msedge")
+        except PlaywrightError as error:
+            if "is not found" not in str(error):
+                raise  # Edge is installed but has another problem
+            browser = playwright.chromium.launch(channel="chrome")
         yield browser
         browser.close()
 

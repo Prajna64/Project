@@ -2,9 +2,18 @@
 
 Read this file and `CLAUDE.md` (project rules) before doing anything.
 
-## 1. Feature in this session
+## 1. Latest change: the project runs on a Mac
+**Status: approved by the user on 2026-12-27.** It is on the branch `feature/mac-support`. All 330 automated tests pass on a Mac with Chrome.
+This is a setup fix, not a new feature, so it has no `specs/` folder.
+- `run.py` reads `PORT` from `.env`. Without it, the app uses 5000 as before. On a Mac, AirPlay often uses 5000, so use 5050.
+- `tests/conftest.py` uses Google Chrome for the page tests if Microsoft Edge is not installed.
+- `README.md` has Mac steps, and `.env.example` explains `PORT`.
+
+**Not tested yet:** scanning the QR code with a phone, and the new code on Windows.
+
+### Last feature
 **Feature 6: Takeaway charge and GST on the bill.** All 330 automated tests pass.
-**Status: approved by the user on 2026-12-26.** Pushed to GitHub on `feature/takeaway-charge-gst`. The pull request is not merged yet.
+**Status: approved by the user on 2026-12-26.** Merged into `main` (pull request #6).
 
 Takeaway orders pay ₹10 for every piece. The order page shows a bill with the items total, takeaway charge, total,
 amount before GST, CGST, SGST and GSTIN. GST is already inside the total and is never added.
@@ -30,7 +39,8 @@ GST details only on the order page, and no bill number, date, print or PDF for n
 | `README.md` | Where to change the charge and GST values |
 
 ## 3. How to run and test
-Run these in PowerShell inside the project folder. First-time setup is in `README.md`.
+On a Mac, follow "Run the project (Mac)" in `README.md`.
+On Windows, run these in PowerShell inside the project folder. First-time setup is in `README.md`.
 ```
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m scripts.seed_data
@@ -47,8 +57,8 @@ Customer: http://127.0.0.1:5001/ - Kitchen: http://127.0.0.1:5001/kitchen (passw
 
 ## 4. Pending
 - [x] User approves Feature 6
-- [ ] User creates and merges the pull request for `feature/takeaway-charge-gst` on GitHub
-- [ ] Update `main` on the computer and delete the local branch `feature/takeaway-charge-gst`
+- [x] Pull request for Feature 6 is merged
+- [ ] Push `feature/mac-support`, then create and merge its pull request
 - [ ] Before using the real app: stop the old server on port 5000, run `scripts.seed_data` (without the new table,
       order pages do not open and new orders cannot be saved), and add `KITCHEN_PASSWORD` and `SECRET_KEY` to `.env`
 - [ ] **After the whole project is complete:** the user adds the Razorpay test keys to `.env`. Then create one
@@ -74,6 +84,6 @@ All six features are built. No Feature 7 has been decided. The user chooses betw
 ## 6. Prompt for the next session
 Use this after the pull request is merged:
 ```
-Read CLAUDE.md and SESSION_HANDOFF.md completely. Check that Feature 6 is approved and merged into main, and that all tests pass. The GST details are waiting for the owner, so do not stop for them. If anything else unexpected is pending, tell me and stop.
-In this session, do not build a new feature. Help me set up the real app step by step: stop the old server on port 5000, run scripts.seed_data, add KITCHEN_PASSWORD, SECRET_KEY and the Razorpay test keys to .env, and test one real Razorpay test payment. Never ask me to paste the keys in the chat.
+Read CLAUDE.md and SESSION_HANDOFF.md completely. Check that the Mac support branch (feature/mac-support) is merged into main, and that all tests pass. The GST details are waiting for the owner, so do not stop for them. If anything else unexpected is pending, tell me and stop.
+In this session, do not build a new feature. Help me set up the real app step by step: stop the old server, run scripts.seed_data, add KITCHEN_PASSWORD, SECRET_KEY and the Razorpay test keys to .env, and test one real Razorpay test payment. Never ask me to paste the keys in the chat.
 ```

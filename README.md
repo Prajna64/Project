@@ -28,6 +28,27 @@ Kitchen staff see the paid orders on a dashboard and mark their progress.
 
 After downloading new code, run steps 1 (second command) and 3 again. This adds new packages and database tables, and keeps your existing data.
 
+## Run the project (Mac)
+Run these in Terminal, inside the project folder:
+1. Create the virtual environment and install the packages:
+   ```
+   python3 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   ```
+2. Copy the settings file with `cp .env.example .env`, then open `.env` and change:
+   - `PORT=5050`, because AirPlay on a Mac often uses port 5000
+   - `BASE_URL=http://<your Wi-Fi address>:5050`. Run `ipconfig getifaddr en0` to see the address.
+   - The Razorpay and kitchen values, as explained in step 2 for Windows
+3. Load the sample data, create the QR image and start the app (press Control+C to stop it):
+   ```
+   .venv/bin/python -m scripts.seed_data
+   .venv/bin/python -m scripts.generate_qr
+   .venv/bin/python run.py
+   ```
+4. Open http://localhost:5050/ or scan `qr_codes/counter_qr.png` with a phone on the same Wi-Fi.
+
+In the rest of this file, use `.venv/bin/python` instead of `.venv\Scripts\python`, and your own port instead of 5000.
+
 ## Kitchen dashboard
 Open http://localhost:5000/kitchen and log in with the kitchen password. Tap "Turn on sound" to hear a beep for each new order.
 Keep the screen awake and the page in front, because browsers slow down hidden pages.
@@ -51,7 +72,7 @@ The real app never uses it.
 ```
 .venv\Scripts\python -m pytest
 ```
-The page tests run in a hidden Microsoft Edge window, so Edge must be installed.
+The page tests run in a hidden Microsoft Edge window. If Edge is not installed, they use Google Chrome.
 
 ## Folders
 | Folder | What is inside |
